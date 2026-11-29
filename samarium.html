@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samarium (Sm) - Nguyên tố Đất hiếm Siêu Từ tính</title>
+    <style>
+        :root {
+            --bg-dark: #060913;
+            --card-bg: rgba(15, 23, 42, 0.72);
+            --card-border: rgba(56, 189, 248, 0.25);
+            --primary: #38bdf8;
+            --secondary: #a855f7;
+            --gold: #fbbf24;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.12) 0%, transparent 45%);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Hero */
+        header {
+            text-align: center;
+            padding: 3rem 1.5rem 2rem;
+            position: relative;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        header h1 {
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 20%, #38bdf8 60%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1.5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0.5rem auto 0;
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem 4rem;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 1.8rem;
+        }
+
+        @media (max-width: 920px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Glassmorphism Cards */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.6rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(56, 189, 248, 0.5);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+            padding-bottom: 0.7rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .card-header h2 {
+            font-size: 1.3rem;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Mode Switcher Tabs */
+        .mode-tabs {
+            display: flex;
+            background: rgba(15, 23, 42, 0.9);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.4rem 0.9rem;
+            border-radius: 7px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #0284c7, #7e22ce);
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+        }
+
+        /* Canvas Container */
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #0f172a 0%, #04070f 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            overflow: hidden;
+            cursor: grab;
+        }
+
+        .canvas-wrapper:active {
+            cursor: grabbing;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .canvas-hint {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            font-size: 0.78rem;
+            color: rgba(241, 245, 249, 0.7);
+            background: rgba(15, 23, 42, 0.75);
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            pointer-events: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .shell-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 1rem;
+        }
+
+        .shell-chip {
+            font-size: 0.8rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            color: #cbd5e1;
+        }
+
+        .shell-chip.valence {
+            border-color: var(--gold);
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .controls {
+            margin-top: 1rem;
+            display: flex;
+            gap: 0.7rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            background: rgba(30, 41, 59, 0.9);
+            color: var(--primary);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            padding: 0.5rem 1.1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .ctrl-btn:hover {
+            background: var(--primary);
+            color: #060913;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+        }
+
+        /* Element Tile & Specs */
+        .hero-element {
+            display: flex;
+            align-items: center;
+            gap: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tile {
+            width: 115px;
+            height: 125px;
+            flex-shrink: 0;
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(56, 189, 248, 0.18), rgba(168, 85, 247, 0.18));
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.25);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0.7rem 0.9rem;
+        }
+
+        .tile-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .tile-symbol {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1;
+            color: #ffffff;
+        }
+
+        .tile-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .spec-table td {
+            padding: 0.65rem 0.2rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            font-size: 0.95rem;
+        }
+
+        .spec-table td:first-child {
+            color: var(--text-muted);
+        }
+
+        .spec-table td:last-child {
+            text-align: right;
+            font-weight: 600;
+            color: #f8fafc;
+        }
+
+        /* Bottom Grid: Applications & Trivia */
+        .full-row {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-card p {
+            color: #cbd5e1;
+            font-size: 0.94rem;
+        }
+
+        /* Interactive Quiz Mini Section */
+        .quiz-box {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 27, 75, 0.75));
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .quiz-opt {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            color: #e2e8f0;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.92rem;
+            transition: all 0.2s;
+        }
+
+        .quiz-opt:hover {
+            border-color: var(--primary);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .quiz-opt.correct {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.2);
+            color: #86efac;
+        }
+
+        .quiz-opt.wrong {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+
+        #quizFeedback {
+            margin-top: 0.8rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="tag-pill">Nguyên tố Đất hiếm • Nhóm Lanthanide</div>
+        <h1>SAMARIUM (Sm)</h1>
+        <p>Kim loại đất hiếm ánh bạc nổi tiếng với siêu nam châm chịu nhiệt Samarium-Cobalt (SmCo) và ứng dụng y học hạt nhân.</p>
+    </header>
+
+    <div class="container">
+        <!-- Cột trái: Mô hình Nguyên tử 3D & 2D Tương tác -->
+        <div class="card">
+            <div class="card-header">
+                <h2>⚛️ Mô hình Nguyên tử (62 Electron)</h2>
+                <div class="mode-tabs">
+                    <button class="tab-btn active" id="btnMode3D">Quỹ đạo 3D</button>
+                    <button class="tab-btn" id="btnMode2D">Sơ đồ Bohr 2D</button>
+                </div>
+            </div>
+
+            <div class="canvas-wrapper" id="canvasBox">
+                <span class="canvas-hint" id="hintText">Kéo chuột để xoay góc nhìn 3D</span>
+                <canvas id="smCanvas" width="520" height="440"></canvas>
+            </div>
+
+            <div class="shell-bar">
+                <span class="shell-chip">K: 2</span>
+                <span class="shell-chip">L: 8</span>
+                <span class="shell-chip">M: 18</span>
+                <span class="shell-chip">N: 24</span>
+                <span class="shell-chip">O: 8</span>
+                <span class="shell-chip valence">P (Hóa trị): 2</span>
+            </div>
+
+            <div class="controls">
+                <button class="ctrl-btn" id="pauseBtn">⏸ Tạm dừng</button>
+                <button class="ctrl-btn" id="speedUpBtn">⚡ Tăng tốc</button>
+                <button class="ctrl-btn" id="slowDownBtn">🐢 Giảm tốc</button>
+                <button class="ctrl-btn" id="resetViewBtn">🔄 Đặt lại góc nhìn</button>
+            </div>
+        </div>
+
+        <!-- Cột phải: Bảng thông số khoa học -->
+        <div class="card">
+            <div class="hero-element">
+                <div class="tile">
+                    <div class="tile-top">
+                        <span>62</span>
+                        <span>150.36</span>
+                    </div>
+                    <div class="tile-symbol">Sm</div>
+                    <div class="tile-name">Samarium</div>
+                </div>
+                <div>
+                    <h3 style="color: #fff; margin-bottom: 0.3rem;">Nguồn gốc tên gọi</h3>
+                    <p style="color: var(--text-muted); font-size: 0.92rem;">
+                        Phát hiện năm <strong>1879</strong> bởi nhà hóa học Pháp Paul-Émile Lecoq de Boisbaudran từ khoáng vật <em>samarskite</em> — đặt theo tên kỹ sư mỏ người Nga Vasili Samarsky-Bykhovets (người đầu tiên có tên được đặt cho một nguyên tố hóa học).
+                    </p>
+                </div>
+            </div>
+
+            <div class="card-header">
+                <h2>📊 Thông số Vật lý & Hóa học</h2>
+            </div>
+
+            <table class="spec-table">
+                <tr>
+                    <td>Số hiệu nguyên tử (Z)</td>
+                    <td>62</td>
+                </tr>
+                <tr>
+                    <td>Nguyên tử khối trung bình</td>
+                    <td>150,36 u</td>
+                </tr>
+                <tr>
+                    <td>Cấu hình electron</td>
+                    <td>[Xe] 4f⁶ 6s²</td>
+                </tr>
+                <tr>
+                    <td>Số oxi hóa phổ biến</td>
+                    <td>+3 (bền nhất), +2</td>
+                </tr>
+                <tr>
+                    <td>Khối lượng riêng</td>
+                    <td>7,52 g/cm³</td>
+                </tr>
+                <tr>
+                    <td>Điểm nóng chảy</td>
+                    <td>1.072 °C (1.345 K)</td>
+                </tr>
+                <tr>
+                    <td>Điểm sôi</td>
+                    <td>1.900 °C (2.173 K)</td>
+                </tr>
+                <tr>
+                    <td>Tính chất từ</td>
+                    <td>Thuận từ ở nhiệt độ phòng</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Hàng ứng dụng thực tế -->
+        <div class="full-row">
+            <div class="card feature-card">
+                <h3>🧲 Siêu Nam châm SmCo</h3>
+                <p>Hợp kim <strong>Samarium-Cobalt (SmCo₅)</strong> tạo ra nam châm vĩnh cửu mạnh thứ hai thế giới (chỉ sau Neodymium), nhưng vượt trội ở khả năng chịu nhiệt lên tới <strong>350°C – 550°C</strong> và chống ăn mòn cực tốt. Dùng trong động cơ máy bay, vệ tinh và guitar điện cao cấp.</p>
+            </div>
+            <div class="card feature-card">
+                <h3>☢️ Lò phản ứng Hạt nhân</h3>
+                <p>Đồng vị <strong>¹⁴⁹Sm</strong> có tiết diện hấp thụ neutron nhiệt cực lớn. Vì vậy, Samarium được dùng làm vật liệu chế tạo <strong>thanh điều khiển</strong> nhằm hấp thụ bớt neutron và kiểm soát tốc độ phản ứng dây chuyền trong các nhà máy điện hạt nhân.</p>
+            </div>
+            <div class="card feature-card">
+                <h3>🏥 Y học & Điều trị Ung thư</h3>
+                <p>Đồng vị phóng xạ <strong>Samarium-153 (¹⁵³Sm)</strong> kết hợp với hợp chất hữu cơ (Quadramet) được tiêm vào tĩnh mạch để tập trung tại các vùng tổn thương xương, giúp giảm đau hiệu quả cho bệnh nhân ung thư di căn xương.</p>
+            </div>
+            <div class="card feature-card">
+                <h3>🧪 Xúc tác Hóa hữu cơ</h3>
+                <p>Hợp chất <strong>Samarium(II) iodide (SmI₂)</strong> — hay còn gọi là thuốc thử Kagan — là chất khử một electron cực kỳ quan trọng trong tổng hợp hữu cơ hiện đại để tạo liên kết cacbon-cacbon phức tạp.</p>
+            </div>
+        </div>
+
+        <!-- Mini Quiz tương tác -->
+        <div class="card quiz-box">
+            <div class="card-header">
+                <h2>🧠 Thử thách nhanh: Bạn nhớ gì về Samarium?</h2>
+            </div>
+            <p style="color: #e2e8f0; font-size: 1rem;">Ưu điểm lớn nhất của nam châm Samarium-Cobalt (SmCo) so với nam châm Neodymium (NdFeB) là gì?</p>
+            <div class="quiz-options">
+                <button class="quiz-opt" onclick="checkQuiz(this, false)">A. Giá thành rẻ hơn nhiều lần</button>
+                <button class="quiz-opt" onclick="checkQuiz(this, true)">B. Hoạt động ổn định ở nhiệt độ rất cao và chống gỉ sét tốt</button>
+                <button class="quiz-opt" onclick="checkQuiz(this, false)">C. Có khối lượng nhẹ như nhôm</button>
+                <button class="quiz-opt" onclick="checkQuiz(this, false)">D. Không có tính từ ở nhiệt độ thường</button>
+            </div>
+            <div id="quizFeedback"></div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('smCanvas');
+        const ctx = canvas.getContext('2d');
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+
+        // Cấu hình 6 lớp vỏ của Samarium (Z = 62): 2, 8, 18, 24, 8, 2
+        const shells = [2, 8, 18, 24, 8, 2];
+        const radii2D = [36, 64, 94, 126, 158, 190];
+        const radii3D = [45, 74, 104, 134, 164, 194];
+        const speeds = [0.032, 0.024, 0.018, 0.013, 0.009, 0.006];
+
+        // Góc nghiêng riêng cho từng quỹ đạo trong chế độ 3D
+        const tilts3D = [
+            { rx: 0.4, ry: 0.2 },
+            { rx: -0.5, ry: 0.4 },
+            { rx: 0.7, ry: -0.3 },
+            { rx: -0.3, ry: -0.6 },
+            { rx: 0.5, ry: 0.6 },
+            { rx: -0.6, ry: 0.2 }
+        ];
+
+        let mode = '3D'; // '3D' hoặc '2D'
+        let time = 0;
+        let speedMult = 1;
+        let paused = false;
+
+        // Góc xoay camera người dùng điều khiển bằng chuột
+        let camRotX = 0.25;
+        let camRotY = 0.35;
+        let isDragging = false;
+        let lastMouseX = 0;
+        let lastMouseY = 0;
+
+        // Điều khiển chuột & cảm ứng để xoay mô hình 3D
+        const canvasBox = document.getElementById('canvasBox');
+        canvasBox.addEventListener('mousedown', (e) => {
+            if (mode !== '3D') return;
+            isDragging = true;
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging || mode !== '3D') return;
+            const dx = e.clientX - lastMouseX;
+            const dy = e.clientY - lastMouseY;
+            camRotY += dx * 0.008;
+            camRotX += dy * 0.008;
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        // Chuyển đổi chế độ 3D / 2D
+        const btn3D = document.getElementById('btnMode3D');
+        const btn2D = document.getElementById('btnMode2D');
+        const hintText = document.getElementById('hintText');
+
+        btn3D.addEventListener('click', () => {
+            mode = '3D';
+            btn3D.classList.add('active');
+            btn2D.classList.remove('active');
+            hintText.style.display = 'block';
+        });
+
+        btn2D.addEventListener('click', () => {
+            mode = '2D';
+            btn2D.classList.add('active');
+            btn3D.classList.remove('active');
+            hintText.style.display = 'none';
+        });
+
+        // Các nút điều khiển tốc độ & tạm dừng
+        const pauseBtn = document.getElementById('pauseBtn');
+        pauseBtn.addEventListener('click', () => {
+            paused = !paused;
+            pauseBtn.textContent = paused ? '▶ Tiếp tục' : '⏸ Tạm dừng';
+        });
+
+        document.getElementById('speedUpBtn').addEventListener('click', () => {
+            if (speedMult < 4) speedMult += 0.5;
+        });
+
+        document.getElementById('slowDownBtn').addEventListener('click', () => {
+            if (speedMult > 0.5) speedMult -= 0.5;
+        });
+
+        document.getElementById('resetViewBtn').addEventListener('click', () => {
+            camRotX = 0.25;
+            camRotY = 0.35;
+            speedMult = 1;
+        });
+
+        // Phép xoay điểm 3D
+        function rotate3D(x, y, z, rx, ry) {
+            // Xoay quanh trục X
+            let y1 = y * Math.cos(rx) - z * Math.sin(rx);
+            let z1 = y * Math.sin(rx) + z * Math.cos(rx);
+            // Xoay quanh trục Y
+            let x2 = x * Math.cos(ry) + z1 * Math.sin(ry);
+            let z2 = -x * Math.sin(ry) + z1 * Math.cos(ry);
+            return { x: x2, y: y1, z: z2 };
+        }
+
+        function drawNucleus() {
+            const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, 28);
+            glow.addColorStop(0, '#ffffff');
+            glow.addColorStop(0.35, '#38bdf8');
+            glow.addColorStop(0.7, 'rgba(168, 85, 247, 0.35)');
+            glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, 28, 0, Math.PI * 2);
+            ctx.fillStyle = glow;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+            ctx.fillStyle = '#0ea5e9';
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('Sm', cx, cy);
+        }
+
+        function render2D() {
+            shells.forEach((count, sIdx) => {
+                const r = radii2D[sIdx];
+                const dir = sIdx % 2 === 0 ? 1 : -1;
+
+                // Đường quỹ đạo tròn
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                ctx.strokeStyle = sIdx === shells.length - 1 
+                    ? 'rgba(251, 191, 36, 0.3)' 
+                    : 'rgba(148, 163, 184, 0.2)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                for (let i = 0; i < count; i++) {
+                    const angle = (i * Math.PI * 2 / count) + time * speeds[sIdx] * dir;
+                    const ex = cx + Math.cos(angle) * r;
+                    const ey = cy + Math.sin(angle) * r;
+
+                    ctx.beginPath();
+                    ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
+                    const isValence = sIdx === shells.length - 1;
+                    ctx.fillStyle = isValence ? '#fbbf24' : '#38bdf8';
+                    ctx.shadowColor = isValence ? '#fbbf24' : '#38bdf8';
+                    ctx.shadowBlur = 7;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+            });
+
+            drawNucleus();
+        }
+
+        function render3D() {
+            const fov = 450;
+            let particles = [];
+
+            // Vẽ các đường elip quỹ đạo 3D
+            shells.forEach((count, sIdx) => {
+                const r = radii3D[sIdx];
+                const tilt = tilts3D[sIdx];
+                const isValence = sIdx === shells.length - 1;
+
+                ctx.beginPath();
+                for (let step = 0; step <= 64; step++) {
+                    const theta = (step / 64) * Math.PI * 2;
+                    let px = Math.cos(theta) * r;
+                    let py = Math.sin(theta) * r;
+                    let pz = 0;
+
+                    // Nghiêng quỹ đạo theo lớp
+                    let p1 = rotate3D(px, py, pz, tilt.rx, tilt.ry);
+                    // Xoay theo góc nhìn camera
+                    let p2 = rotate3D(p1.x, p1.y, p1.z, camRotX, camRotY);
+
+                    const scale = fov / (fov + p2.z);
+                    const sx = cx + p2.x * scale;
+                    const sy = cy + p2.y * scale;
+
+                    if (step === 0) ctx.moveTo(sx, sy);
+                    else ctx.lineTo(sx, sy);
+                }
+                ctx.strokeStyle = isValence 
+                    ? 'rgba(251, 191, 36, 0.28)' 
+                    : 'rgba(56, 189, 248, 0.16)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                // Tính vị trí các electron
+                for (let i = 0; i < count; i++) {
+                    const theta = (i * Math.PI * 2 / count) + time * speeds[sIdx];
+                    let px = Math.cos(theta) * r;
+                    let py = Math.sin(theta) * r;
+                    let pz = 0;
+
+                    let p1 = rotate3D(px, py, pz, tilt.rx, tilt.ry);
+                    let p2 = rotate3D(p1.x, p1.y, p1.z, camRotX, camRotY);
+
+                    const scale = fov / (fov + p2.z);
+                    particles.push({
+                        x: cx + p2.x * scale,
+                        y: cy + p2.y * scale,
+                        z: p2.z,
+                        radius: 3.1 * scale,
+                        isValence: isValence
+                    });
+                }
+            });
+
+            // Thêm hạt nhân vào danh sách sắp xếp theo chiều sâu Z
+            particles.push({ isNucleus: true, z: 0 });
+            particles.sort((a, b) => b.z - a.z);
+
+            // Vẽ từ xa đến gần để tạo chiều sâu 3D thật
+            particles.forEach(p => {
+                if (p.isNucleus) {
+                    drawNucleus();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, Math.max(1.5, p.radius), 0, Math.PI * 2);
+                    ctx.fillStyle = p.isValence ? '#fbbf24' : '#38bdf8';
+                    ctx.shadowColor = p.isValence ? '#fbbf24' : '#38bdf8';
+                    ctx.shadowBlur = p.z < 0 ? 8 : 2;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (mode === '3D') {
+                render3D();
+                if (!paused && !isDragging) {
+                    camRotY += 0.002 * speedMult;
+                }
+            } else {
+                render2D();
+            }
+
+            if (!paused) {
+                time += speedMult;
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Logic cho phần Quiz
+        function checkQuiz(btn, isCorrect) {
+            const allOpts = document.querySelectorAll('.quiz-opt');
+            allOpts.forEach(el => {
+                el.classList.remove('correct', 'wrong');
+            });
+
+            const feedback = document.getElementById('quizFeedback');
+            if (isCorrect) {
+                btn.classList.add('correct');
+                feedback.style.color = '#4ade80';
+                feedback.textContent = '🎉 Chính xác! Nam châm SmCo chịu nhiệt lên tới 350°C – 550°C nên rất được ưa chuộng trong hàng không vũ trụ.';
+            } else {
+                btn.classList.add('wrong');
+                feedback.style.color = '#f87171';
+                feedback.textContent = '❌ Chưa đúng rồi! Hãy thử chọn lại nhé.';
+            }
+        }
+    </script>
+</body>
+</html>
